@@ -54,16 +54,20 @@ the result as a function from requests to replies, with no socket
 The last two groups are about `site` run against the log held in memory. These things are
 checked by tests or at run time, and are not proved:
 
-- The file format. Before the server writes a line, it checks that the line decodes to the
-  same entry. On start it refuses a log with a line that does not decode.
+- The file format. Before the server writes a line, it checks that the line decodes to an
+  entry with the same line. On start it refuses a log with a line that does not decode.
+- A failed write, for example on a full disk. The page says that the glass was not recorded,
+  and the server cuts the log file back to its last whole line.
 - Durability. Each line is flushed, which does not survive every loss of power.
 - The HTTP server (Lean's `Std.Http`), sign-in, and the HTML of the pages.
 
 ## Run it
 
-You need [elan](https://github.com/leanprover/elan). The first build fetches Mathlib.
+You need [elan](https://github.com/leanprover/elan). The first command downloads the compiled
+Mathlib, which would otherwise be built from source.
 
 ```sh
+lake exe cache get
 lake build                      # builds the site and runs the in-memory session test
 lake exe beer-tally invite data alice http://localhost:8080
 lake exe beer-tally serve data 8080
@@ -109,16 +113,8 @@ to prove and does not depend on [VCVio](https://github.com/Verified-zkEVM/VCVio)
 would need it: sign-in tokens computed as a MAC of the name, with an unforgeability statement,
 and a tally that hides each person's count from the host.
 
-## Development setup
+## The PolyFun dependency
 
-`lakefile.toml` requires PolyFun from a local checkout at `../PolyFun.wt/web-io` and reuses
-that checkout's dependencies, because `Examples/IO/{Clock,AppendLog,Web}.lean` are not yet in
-PolyFun's main branch. When they are, replace the path with a pinned revision and delete the
-`packagesDir` line:
-
-```toml
-[[require]]
-name = "PolyFun"
-git = "https://github.com/Verified-zkEVM/PolyFun"
-rev = "<commit>"
-```
+`lakefile.toml` pins a commit of [PolyFun #778](https://github.com/Verified-zkEVM/PolyFun/pull/778),
+which adds `Examples/IO/{Clock,AppendLog,Web}.lean`. After it merges, pin a commit of PolyFun's
+main branch and run `lake update PolyFun`.

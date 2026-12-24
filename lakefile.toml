@@ -1,8 +1,6 @@
 name = "BeerTally"
 defaultTargets = ["BeerTally", "BeerTallyTest", "beer-tally"]
 testDriver = "BeerTallyTest"
-# Development setup: reuse the dependencies of the local PolyFun checkout.
-packagesDir = "../PolyFun.wt/web-io/.lake/packages"
 
 [leanOptions]
 autoImplicit = false
@@ -11,7 +9,8 @@ relaxedAutoImplicit = false
 # The `Examples.IO` modules come from PolyFun's `PolyFunExamples` library.
 [[require]]
 name = "PolyFun"
-path = "../PolyFun.wt/web-io"
+git = "https://github.com/Verified-zkEVM/PolyFun"
+rev = "fa6fa046da3c2e43cd09a2b562c8e8ae62ca0a8a"
 
 [[lean_lib]]
 name = "BeerTally"
