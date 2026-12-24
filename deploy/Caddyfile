@@ -1,0 +1,4 @@
+# Replace the host name. Caddy obtains the TLS certificate.
+beer.example.com {
+	reverse_proxy 127.0.0.1:8080
+}

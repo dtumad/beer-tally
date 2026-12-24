@@ -1,0 +1,4 @@
+# One registered friend per line: name,token
+# `beer-tally invite DIR NAME URL` adds a line with a random token and prints the link.
+# The token below is an example. Do not use it.
+alice,00000000000000000000000000000000

@@ -1,0 +1,14 @@
+# Copy the executable to /opt/beer-tally/beer-tally, create a user `beer`, and let that user
+# own /var/lib/beer-tally. Register a friend with:
+#   sudo -u beer /opt/beer-tally/beer-tally invite /var/lib/beer-tally NAME https://beer.example.com
+[Unit]
+Description=Beer tally
+After=network.target
+
+[Service]
+User=beer
+ExecStart=/opt/beer-tally/beer-tally serve /var/lib/beer-tally 8080
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
